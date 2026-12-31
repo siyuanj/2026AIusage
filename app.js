@@ -318,7 +318,7 @@ navs.forEach((el,k)=>el.addEventListener('click',()=>{
 }))
 function nav(){
   const threshold=Math.max(innerHeight*.34,$('.mast').offsetHeight+$('#periods').offsetHeight+12)
-  const pos=innerHeight+scrollY>=document.documentElement.scrollHeight-3?4:Math.max(0,navs.findLastIndex(el=>$(el.hash).getBoundingClientRect().top<threshold))
+  const pos=innerHeight+scrollY>=document.documentElement.scrollHeight-3?navs.length-1:Math.max(0,navs.findLastIndex(el=>$(el.hash).getBoundingClientRect().top<threshold))
   navs.forEach((el,j)=>{if(pos===j)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')})
 }
 window.addEventListener('scroll',nav,{passive:true})
@@ -329,4 +329,82 @@ window.addEventListener('resize',()=>{
   reset();plots.forEach((_,i)=>graph(i));calendar()
 })
 calendar();filter(chosen);nav()
-if([...ids,'calendar'].includes(location.hash.slice(1)))requestAnimationFrame(()=>go(location.hash.slice(1)))
+if(navs.some(el=>el.hash===location.hash))requestAnimationFrame(()=>go(location.hash.slice(1)))
+
+// The text displayed in the preview is also the sole source for the clipboard.
+const recipe=$('#recipe-text'),preview=$('#show-recipe'),copy=$('#copy-recipe')
+function showRecipe(open){
+  recipe.hidden=!open
+  preview.textContent=open?'收起全文':'查看全文'
+  preview.setAttribute('aria-expanded',String(open))
+}
+preview.onclick=()=>showRecipe(recipe.hidden)
+let copiedTimer
+copy.onclick=async()=>{
+  const label=copy.querySelector('span')
+  clearTimeout(copiedTimer)
+  label.textContent='复制提示词'
+  try{
+    await navigator.clipboard.writeText(recipe.value)
+  }catch{
+    const collapsed=recipe.hidden
+    showRecipe(true)
+    recipe.focus()
+    recipe.select()
+    recipe.setSelectionRange(0,recipe.value.length)
+    let done=false
+    try{done=document.execCommand('copy')}catch{}
+    if(!done){
+      message('已选中全文，请手动复制')
+      return
+    }
+    showRecipe(!collapsed)
+    copy.focus({preventScroll:true})
+  }
+  label.textContent='已复制'
+  message('已复制完整提示词')
+  copiedTimer=setTimeout(()=>{label.textContent='复制提示词'},2400)
+}
+
+// Only request the provider's image on the public site. No external script executes here.
+const mapLink=$('#visit-map'),mapText=$('#map-text'),mapChoice=$('#map-choice')
+const mapKey='2026AIusage.visitor-map'
+const production=location.origin==='https://siyuanj.github.io'&&location.pathname.startsWith('/2026AIusage/')
+const privacySignal=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1'
+let mapEnabled=!privacySignal
+try{if(localStorage.getItem(mapKey)==='off')mapEnabled=false}catch{}
+function displayMap(){
+  mapLink.querySelector('img')?.remove()
+  mapText.hidden=false
+  mapChoice.hidden=privacySignal||!production
+  mapChoice.textContent=mapEnabled?'关闭统计':'开启统计'
+  if(!production||!mapEnabled){
+    mapText.textContent=!production?'预览不计入访问量':privacySignal?'已遵循浏览器的隐私偏好':'此浏览器已关闭访客统计'
+    return
+  }
+  mapText.textContent='正在加载访客地图…'
+  const image=new Image()
+  image.alt='2026 AI 年报的访客分布'
+  image.referrerPolicy='origin'
+  image.hidden=true
+  image.onload=()=>{
+    if(!image.isConnected)return
+    mapText.hidden=true
+    image.hidden=false
+  }
+  image.onerror=()=>{
+    if(image.isConnected)mapText.textContent='地图暂时无法显示，前往统计页面 ↗'
+  }
+  mapLink.append(image)
+  image.src='https://mapmyvisitors.com/map.png?d=qpClTtLOWFK2jfFjXwLPwXK_juIqUr0N1VWlGCULWoA&cl=ffffff'
+}
+mapChoice.onclick=()=>{
+  mapEnabled=!mapEnabled
+  try{
+    if(mapEnabled)localStorage.removeItem(mapKey)
+    else localStorage.setItem(mapKey,'off')
+    message(mapEnabled?'已开启访客统计':'此浏览器后续访问不再加载地图')
+  }catch{message('浏览器无法保存偏好，本次更改仅对当前页面生效')}
+  displayMap()
+}
+displayMap()

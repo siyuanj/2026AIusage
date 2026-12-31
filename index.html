@@ -14,7 +14,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
-  <link rel="stylesheet" href="style.css?v=2ba2e7ed2d">
+  <link rel="stylesheet" href="style.css?v=99d3945793">
   <title>我和 AI 的 2026 · JSY</title>
 </head>
 <body id="top">
@@ -23,6 +23,7 @@
       <a class="brand" href="#top" aria-label="JSY 回到顶部"><img src="mark.svg" width="34" height="34" alt="">JSY</a>
       <nav aria-label="跳到图表">
         <a href="#models">模型</a><a href="#agents">Agent</a><a href="#devices">设备</a><a href="#apps">操作入口</a><a href="#calendar">日历</a>
+        <a href="#prompt">同款提示词</a>
       </nav>
       <div class="actions">
         <button class="share" aria-label="分享网页" title="分享网页">
@@ -76,6 +77,45 @@
         <button id="locate">在趋势图中查看 <span>↗</span></button>
       </div>
     </section>
+    <section class="width extras" id="prompt" aria-label="同款年报提示词与访客地图">
+      <div class="recipe">
+        <h2>画一张自己的 AI 年报</h2>
+        <p>把提示词交给能读取本地用量记录的 AI 助手，用自己的数据生成同款五图长图。</p>
+        <div class="recipe-actions">
+          <button id="copy-recipe" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
+            <span>复制提示词</span>
+          </button>
+          <button id="show-recipe" aria-expanded="false" aria-controls="recipe-text" type="button">查看全文</button>
+        </div>
+        <textarea id="recipe-text" readonly hidden aria-label="年度长图完整提示词" spellcheck="false">请用我自己的 AI 用量记录，制作一张适合在手机上阅读、可以直接分享的中文年度长图。标题为「我和 AI 的 {年份}」。优先使用我指定的年份和时区，未指定时按数据覆盖最完整的年份和本地时区统计，并在交付时说明。
+
+先核对数据
+只读取我授权的用量记录或脱敏导出，优先使用已有文件。需要补充数据时，告诉我缺什么。不要启动 AI 客户端、上传日志或读取对话正文。整理日期、模型、Agent、设备、操作入口和 tokens，兼顾命令行、自动化任务与子代理。对累计计数取增量，按请求或会话标识排除同步副本、重试快照和分支继承的历史。缓存读取计入总量，已包含在输入或输出中的缓存和推理量只算一次。账单与日志重叠时用来核对。缺失字段标为未标注，缺失日期留空。设备用匿名简称。
+
+从上到下画五张图
+01 模型更替。用平滑堆叠面积图展示各模型近 14 天的日均用量，下面附一条同期百分比色带。用细竖虚线标出少量可核实的模型发布或开放日，标签写短日期和模型名。
+02 Agent 使用占比。按实际执行工具画 100% 堆叠面积图，体现不同工具如何交替成为主力。将同一工具的桌面版和 CLI 合并，例如 agy 归入 Antigravity。
+03 设备使用占比。按设备画 100% 堆叠面积图，标出各设备首次有记录的日期。
+04 操作入口占比。分开展示编辑器扩展、桌面应用、CLI、SDK 等入口，避免与 Agent 重复分类。第 2 至 4 图均用同一滚动窗口内的分项合计除以同期总量，总量为零时留空。
+05 AI 使用日历。以首条记录到统计截止日为范围，周一在上，每列一周。按单日实际用量由浅绿到深青着色，无记录用浅灰。用橙色标出用量最高日，右上角加橙色方块和「单日最高」图例。下方显示有用量明细的天数、连续使用记录、峰值日期和用量。连续天数须有可靠依据，算不出就省略。
+
+排版与交付
+参考 https://siyuanj.github.io/2026AIusage/ 的长图。用代码绘制数据图，画布宽 2560 像素、高约 6632 像素，按内容调整。暖白底 #fcfaf4，深蓝文字 #142f40，青绿主色 #087970，搭配珊瑚、金黄与紫色，峰值橙 #e57541。顶部左侧放标题和累计 tokens，右侧画橙日与多层等高线山丘。四张趋势图共用横轴，色带像沙丘一样自然起伏。图例清晰，标签避让，使用细分隔线。每张趋势图的标题下用一句话概括有数据支持的转折，月占比按自然月计算。画面保持简洁，计算细节另附。
+
+逐日核对四种分组与日历的合计，检查跨月边界、峰值和重复计数。请交付高清 PNG、按月汇总的表格和可复现的绘图代码。数据不足时说明范围和缺口，不编造数字，也不要直接套用参考图中的统计结果。</textarea>
+      </div>
+      <aside class="visitors" aria-labelledby="visitors-title">
+        <div class="visit-heading">
+          <h2 id="visitors-title">访客地图</h2>
+          <a href="https://mapmyvisitors.com/web/1cabj" target="_blank" rel="noopener noreferrer">查看统计 ↗</a>
+        </div>
+        <a id="visit-map" href="https://mapmyvisitors.com/web/1cabj" target="_blank" rel="noopener noreferrer" aria-label="在 MapMyVisitors 查看年报访问分布">
+          <span id="map-text">正在加载访客地图…</span>
+        </a>
+        <p><a href="https://mapmyvisitors.com/b/policy" target="_blank" rel="noopener noreferrer">MapMyVisitors</a> 记录 IP 并估算地区，IP 不公开。<button id="map-choice" type="button">关闭统计</button></p>
+      </aside>
+    </section>
     <footer class="width">
       <details>
         <summary>关于这些数据</summary>
@@ -89,6 +129,6 @@
   <div id="notice" role="status" hidden></div>
   <noscript>浏览交互图表需要启用 JavaScript。<a href="poster.png?v=784e0a024b">查看完整长图</a></noscript>
   <script src="data.js?v=5e528e55d7"></script>
-  <script type="module" src="app.js?v=517d4bad39"></script>
+  <script type="module" src="app.js?v=79289f4c3e"></script>
 </body>
 </html>
