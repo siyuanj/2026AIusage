@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fcfaf4">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="从 2 月到 12 月，四台电脑、五个 Agent 和每天的模型变化。">
+  <meta property="og:title" content="我和 AI 的 2026">
+  <meta property="og:description" content="1,036.36 亿 tokens，297 天有用量明细。沿着时间线，看看这一年我用 AI 的方式怎么变了。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://siyuanj.github.io/2026AIusage/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>我和 AI 的 2026 · JSY</title>
+</head>
+<body id="top">
+  <header class="mast">
+    <div class="width bar">
+      <a class="brand" href="#top" aria-label="JSY 回到顶部"><img src="mark.svg" width="34" height="34" alt="">JSY</a>
+      <nav aria-label="跳到图表">
+        <a href="#models">模型</a><a href="#agents">Agent</a><a href="#devices">设备</a><a href="#apps">操作入口</a><a href="#calendar">日历</a>
+      </nav>
+      <div class="actions">
+        <button class="share" aria-label="分享网页" title="分享网页">
+          <svg viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/></svg><span>分享</span>
+        </button>
+        <a href="poster.png" download="我和AI的2026.png" class="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>保存长图</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-label="年度概览">
+      <img class="scape" src="landscape.svg" alt="">
+      <div class="width lead">
+        <h1>我和 AI 的 <i>2026</i></h1>
+        <div class="stats">
+          <div><strong>1,036.36</strong><b>亿</b><span>累计 tokens</span></div>
+          <div><strong>297</strong><b>天</b><span>有用量明细</span></div>
+          <div><strong>124</strong><b>天</b><span>Codex 连续活跃</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="timeline">
+    <div class="toolbar" id="periods">
+      <div class="width bar">
+        <div class="monthbar" role="group" aria-label="选择趋势图月份"></div>
+        <label class="period">
+          <svg viewBox="0 0 24 24"><path d="M2 17h2c4 0 3-10 7-10s2 7 6 7 3-6 5-6"/></svg>
+          <select id="period" aria-label="日均窗口">
+            <option value="1">单日用量</option><option value="7">7 天日均</option><option value="14" selected>14 天日均</option><option value="28">28 天日均</option>
+          </select>
+          <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+      </div>
+    </div>
+    <div class="width charts" id="charts"></div>
+    </div>
+    <section class="width panel" id="calendar">
+      <div class="heading">
+        <h2><span>05</span>AI 使用日历</h2>
+        <div class="key"><span>少</span><div id="scale"></div><span>多</span></div>
+      </div>
+      <p class="summary">12 月 28 日用量最高，单日共 44.33 亿 tokens。</p>
+      <div id="grid" aria-label="每日用量，方向键切换日期"></div>
+      <div class="detail">
+        <div class="date-nav">
+          <button id="prev" aria-label="前一天">‹</button>
+          <strong id="caldate"></strong>
+          <button id="next" aria-label="后一天">›</button>
+        </div>
+        <div id="daily" aria-live="polite"></div>
+        <button id="locate">在趋势图中查看 <span>↗</span></button>
+      </div>
+    </section>
+    <footer class="width">
+      <details>
+        <summary>关于这些数据</summary>
+        <p>按美东日期汇总 2 月 23 日至 12 月 31 日的使用记录，12 月 31 日只统计到凌晨。总量含缓存读取和子代理调用。部分网页使用没有日志，因此无法计入。实验室电脑仅计入北京时间 7 月 24 日前的记录，个人归属为估计。</p>
+        <p>四张图是同一批 tokens 的四种分法。模型按客户端标签归类，虚线标出模型发布或开放日期。其余图标出首次记录日期。选择日均时，每个点都包含当日和之前几天，月度占比按自然月计算。Antigravity 在 Agent 图中包括命令行，操作入口图则将命令行单列。</p>
+        <p>日历按单日总量着色，橙色为峰值，灰色表示没有记录。有活动但缺少用量的日期用最浅的绿色表示。连续活跃天数取自 Codex 个人主页，与有用量明细的日期分开统计。</p>
+      </details>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </main>
+  <div id="notice" role="status" hidden></div>
+  <noscript>浏览交互图表需要启用 JavaScript。<a href="poster.png">查看完整长图</a></noscript>
+  <script src="data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 820 292" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="gold" x2="0%" y2="100%"><stop stop-color="#ffbd60"/><stop offset="1" stop-color="#fa984f"/></linearGradient>
+  <path id="h0" d="M0 302 C164 276 247 79 432 131 S644 78 850 80V336H0Z"/>
+  <path id="h1" d="M0 302 C195 279 279 111 445 153 S653 118 850 98V336H0Z"/>
+  <path id="h2" d="M0 302 C235 273 289 181 465 177 S609 112 850 131V336H0Z"/>
+  <path id="h3" d="M0 302 C257 299 344 170 529 201 S695 102 850 113V336H0Z"/>
+  <path id="h4" d="M0 302 C277 292 337 193 487 212 S700 226 850 162V336H0Z"/>
+  <path id="h5" d="M0 302 C299 298 391 211 517 232 S719 226 850 184V336H0Z"/>
+  <path id="h6" d="M0 302 C312 287 420 238 559 256 S722 208 850 201V336H0Z"/>
+  <path id="h7" d="M0 302 C339 287 456 261 589 271 S746 224 850 221V336H0Z"/>
+</defs>
+<circle cx="558" cy="117" r="76" fill="url(#gold)"/>
+<g fill="none" stroke="#1e4b52" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke-width="2.4" d="M386 64q8-1 13 6 4-10 13-12"/>
+  <path stroke-width="1.9" d="M350 90q7 0 10 5 2-8 9-9M429 80q5-2 9 2 2-6 6-7"/>
+</g>
+<use xlink:href="#h0" fill="#c2e0d8"/>
+<g stroke="#fff9e9" fill="none" opacity=".32" stroke-width="1">
+  <use xlink:href="#h0" y="5"/>
+  <use xlink:href="#h0" y="11"/>
+  <use xlink:href="#h0" y="17"/>
+  <use xlink:href="#h0" y="23"/>
+  <use xlink:href="#h0" y="29"/>
+  <use xlink:href="#h0" y="35"/>
+  <use xlink:href="#h0" y="41"/>
+  <use xlink:href="#h0" y="47"/>
+  <use xlink:href="#h0" y="53"/>
+  <use xlink:href="#h0" y="59"/>
+</g>
+<use xlink:href="#h1" fill="#86c8ba"/>
+<g stroke="#fff9e9" fill="none" opacity=".32" stroke-width="1">
+  <use xlink:href="#h1" y="5"/>
+  <use xlink:href="#h1" y="11"/>
+  <use xlink:href="#h1" y="17"/>
+  <use xlink:href="#h1" y="23"/>
+  <use xlink:href="#h1" y="29"/>
+  <use xlink:href="#h1" y="35"/>
+  <use xlink:href="#h1" y="41"/>
+  <use xlink:href="#h1" y="47"/>
+  <use xlink:href="#h1" y="53"/>
+  <use xlink:href="#h1" y="59"/>
+</g>
+<use xlink:href="#h2" fill="#349f94"/>
+<g stroke="#fff9e9" fill="none" opacity=".32" stroke-width="1">
+  <use xlink:href="#h2" y="5"/>
+  <use xlink:href="#h2" y="11"/>
+  <use xlink:href="#h2" y="17"/>
+  <use xlink:href="#h2" y="23"/>
+  <use xlink:href="#h2" y="29"/>
+  <use xlink:href="#h2" y="35"/>
+  <use xlink:href="#h2" y="41"/>
+  <use xlink:href="#h2" y="47"/>
+  <use xlink:href="#h2" y="53"/>
+  <use xlink:href="#h2" y="59"/>
+</g>
+<use xlink:href="#h3" fill="#086b67"/>
+<g stroke="#fff9e9" fill="none" opacity=".32" stroke-width="1">
+  <use xlink:href="#h3" y="5"/>
+  <use xlink:href="#h3" y="11"/>
+  <use xlink:href="#h3" y="17"/>
+  <use xlink:href="#h3" y="23"/>
+  <use xlink:href="#h3" y="29"/>
+  <use xlink:href="#h3" y="35"/>
+  <use xlink:href="#h3" y="41"/>
+  <use xlink:href="#h3" y="47"/>
+  <use xlink:href="#h3" y="53"/>
+  <use xlink:href="#h3" y="59"/>
+</g>
+<use xlink:href="#h4" fill="#f6b45d"/>
+<g stroke="#fff9e9" fill="none" opacity=".32" stroke-width="1">
+  <use xlink:href="#h4" y="5"/>
+  <use xlink:href="#h4" y="11"/>
+  <use xlink:href="#h4" y="17"/>
+  <use xlink:href="#h4" y="23"/>
+  <use xlink:href="#h4" y="29"/>
+  <use xlink:href="#h4" y="35"/>
+  <use xlink:href="#h4" y="41"/>
+  <use xlink:href="#h4" y="47"/>
+  <use xlink:href="#h4" y="53"/>
+  <use xlink:href="#h4" y="59"/>
+</g>
+<use xlink:href="#h5" fill="#df714c"/>
+<g stroke="#fff9e9" fill="none" opacity=".32" stroke-width="1">
+  <use xlink:href="#h5" y="5"/>
+  <use xlink:href="#h5" y="11"/>
+  <use xlink:href="#h5" y="17"/>
+  <use xlink:href="#h5" y="23"/>
+  <use xlink:href="#h5" y="29"/>
+  <use xlink:href="#h5" y="35"/>
+  <use xlink:href="#h5" y="41"/>
+  <use xlink:href="#h5" y="47"/>
+  <use xlink:href="#h5" y="53"/>
+  <use xlink:href="#h5" y="59"/>
+</g>
+<use xlink:href="#h6" fill="#9581c1"/>
+<g stroke="#fff9e9" fill="none" opacity=".32" stroke-width="1">
+  <use xlink:href="#h6" y="5"/>
+  <use xlink:href="#h6" y="11"/>
+  <use xlink:href="#h6" y="17"/>
+  <use xlink:href="#h6" y="23"/>
+  <use xlink:href="#h6" y="29"/>
+  <use xlink:href="#h6" y="35"/>
+  <use xlink:href="#h6" y="41"/>
+  <use xlink:href="#h6" y="47"/>
+  <use xlink:href="#h6" y="53"/>
+  <use xlink:href="#h6" y="59"/>
+</g>
+<use xlink:href="#h7" fill="#213e5a"/>
+<g stroke="#fff9e9" fill="none" opacity=".32" stroke-width="1">
+  <use xlink:href="#h7" y="5"/>
+  <use xlink:href="#h7" y="11"/>
+  <use xlink:href="#h7" y="17"/>
+  <use xlink:href="#h7" y="23"/>
+  <use xlink:href="#h7" y="29"/>
+  <use xlink:href="#h7" y="35"/>
+  <use xlink:href="#h7" y="41"/>
+  <use xlink:href="#h7" y="47"/>
+  <use xlink:href="#h7" y="53"/>
+  <use xlink:href="#h7" y="59"/>
+</g>
+</svg>
