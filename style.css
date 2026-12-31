@@ -40,7 +40,7 @@ h1 i{font:italic 550 1.13em/1 Georgia,"Times New Roman",serif;letter-spacing:-.0
 .stats b{font-size:16px;color:var(--green);font-weight:550;margin-left:6px}
 .stats span{display:block;color:var(--soft);font-size:14px;margin-top:9px}
 .toolbar{border-block:1px solid var(--rule);position:sticky;top:var(--nav);z-index:15;background:var(--paper)}
-.charts .panel{scroll-margin-top:70px}
+.panel{scroll-margin-top:70px}
 .toolbar .bar{height:68px;gap:24px}
 .monthbar{gap:clamp(3px,.9vw,17px);position:relative;overflow-x:auto;scrollbar-width:none;padding:4px 0}
 .monthbar::-webkit-scrollbar,nav::-webkit-scrollbar{display:none}
@@ -91,9 +91,11 @@ h2 span{color:var(--green);margin-right:15px;letter-spacing:-.04em;font-weight:6
 .tip span{margin-left:auto}
 .tip b{font-weight:550;min-width:49px;text-align:right}
 .tip footer{margin-top:7px;border-top:1px solid var(--rule);padding-top:7px;color:var(--soft)}
-.key{gap:9px;font-size:13px;color:var(--soft)}
+#calendar .heading{flex-wrap:wrap;gap:10px}
+.key{gap:9px;font-size:13px;color:var(--soft);white-space:nowrap}
+.key .maximum{background:#e57541;margin-left:14px}
 #scale{gap:4px}
-#scale i{width:15px;height:15px;border-radius:3px}
+.key i{width:15px;height:15px;border-radius:3px}
 .weeks{display:grid;grid-template-columns:34px repeat(var(--cols),minmax(0,1fr));grid-template-rows:24px repeat(7,auto);gap:clamp(3px,.31vw,5px);font-size:13px;color:var(--soft)}
 .weeks+.weeks{margin-top:22px}
 .weeks span{justify-self:center;align-self:center;white-space:nowrap}
@@ -157,7 +159,7 @@ summary{cursor:pointer;width:fit-content}
   .stats b{font-size:13px;margin-left:3px}
   .stats span{margin-top:5px;font-size:clamp(11px,3vw,14px)}
   .toolbar .bar{height:57px;gap:9px}
-  .charts .panel{scroll-margin-top:59px}
+  .panel{scroll-margin-top:59px}
   .monthbar{mask-image:linear-gradient(to right,#000 93%,transparent);padding-right:14px}
   .monthbar button{min-width:45px;height:30px;font-size:13px}
   .period select{padding:0 23px 0 11px;font-size:12px;height:31px;color:var(--green)}
@@ -175,9 +177,10 @@ summary{cursor:pointer;width:fit-content}
   .dot{width:8px;height:8px}
   .tip{position:fixed;left:4.5%!important;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom));width:91%;pointer-events:auto;max-height:40dvh;overflow:auto;border:1px solid #cfdad7}
   .tip button{font-size:24px;padding:2px 5px}
-  .key{font-size:12px;gap:5px}
-  #scale{gap:3px}
-  #scale i{width:11px;height:11px}
+  .key{font-size:11px;gap:4px}
+  .key .maximum{margin-left:6px}
+  #scale{gap:2px}
+  .key i{width:10px;height:10px;border-radius:2px}
   .weeks{grid-template-columns:25px repeat(var(--cols),minmax(0,1fr));gap:3px;font-size:11px}
   .tile[aria-pressed=true]{outline-width:1.5px;outline-offset:1px}
   .detail{padding:15px 13px;gap:11px;margin-top:24px}
@@ -192,7 +195,7 @@ summary{cursor:pointer;width:fit-content}
   .stats>div{padding-inline:3.6vw}
   .legend span{font-size:10px}
   h2{font-size:20px}
-  #scale i{width:9px;height:9px}
+  .key i{width:9px;height:9px}
   .detail{gap:6px}
   .date-nav button{width:26px;height:26px;line-height:23px}
 }

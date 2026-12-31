@@ -14,7 +14,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2ba2e7ed2d">
   <title>我和 AI 的 2026 · JSY</title>
 </head>
 <body id="top">
@@ -28,7 +28,7 @@
         <button class="share" aria-label="分享网页" title="分享网页">
           <svg viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/></svg><span>分享</span>
         </button>
-        <a href="poster.png" download="我和AI的2026.png" class="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>保存长图</a>
+        <a href="poster.png?v=784e0a024b" download="我和AI的2026.png" class="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>保存长图</a>
       </div>
     </div>
   </header>
@@ -40,7 +40,7 @@
         <div class="stats">
           <div><strong>1,036.36</strong><b>亿</b><span>累计 tokens</span></div>
           <div><strong>297</strong><b>天</b><span>有用量明细</span></div>
-          <div><strong>124</strong><b>天</b><span>Codex 连续活跃</span></div>
+          <div><strong>124</strong><b>天</b><span>连续使用记录</span></div>
         </div>
       </div>
     </section>
@@ -62,7 +62,7 @@
     <section class="width panel" id="calendar">
       <div class="heading">
         <h2><span>05</span>AI 使用日历</h2>
-        <div class="key"><span>少</span><div id="scale"></div><span>多</span></div>
+        <div class="key"><span>少</span><div id="scale"></div><span>多</span><i class="maximum"></i><span>单日最高</span></div>
       </div>
       <p class="summary">12 月 28 日用量最高，单日共 44.33 亿 tokens。</p>
       <div id="grid" aria-label="每日用量，方向键切换日期"></div>
@@ -81,14 +81,14 @@
         <summary>关于这些数据</summary>
         <p>按美东日期汇总 2 月 23 日至 12 月 31 日的使用记录，12 月 31 日只统计到凌晨。总量含缓存读取和子代理调用。部分网页使用没有日志，因此无法计入。实验室电脑仅计入北京时间 7 月 24 日前的记录，个人归属为估计。</p>
         <p>四张图是同一批 tokens 的四种分法。模型按客户端标签归类，虚线标出模型发布或开放日期。其余图标出首次记录日期。选择日均时，每个点都包含当日和之前几天，月度占比按自然月计算。Antigravity 在 Agent 图中包括命令行，操作入口图则将命令行单列。</p>
-        <p>日历按单日总量着色，橙色为峰值，灰色表示没有记录。有活动但缺少用量的日期用最浅的绿色表示。连续活跃天数取自 Codex 个人主页，与有用量明细的日期分开统计。</p>
+        <p>日历按单日总量着色，橙色为峰值，灰色表示没有记录。有活动但缺少用量的日期用最浅的绿色表示。连续使用记录采用 Codex 显示的天数，与有用量明细的日期分开统计。</p>
       </details>
       <a href="#top">回到顶部 ↑</a>
     </footer>
   </main>
   <div id="notice" role="status" hidden></div>
-  <noscript>浏览交互图表需要启用 JavaScript。<a href="poster.png">查看完整长图</a></noscript>
-  <script src="data.js"></script>
-  <script type="module" src="app.js"></script>
+  <noscript>浏览交互图表需要启用 JavaScript。<a href="poster.png?v=784e0a024b">查看完整长图</a></noscript>
+  <script src="data.js?v=5e528e55d7"></script>
+  <script type="module" src="app.js?v=517d4bad39"></script>
 </body>
 </html>

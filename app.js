@@ -285,6 +285,7 @@ $('#locate').onclick=()=>{
   const i=selected
   period=1;$('#period').value=1
   filter(month(i))
+  history.replaceState(null,'','#models')
   pin=i;pick(i);point(i,0);go('models')
 }
 let noticeTimer
