@@ -332,29 +332,31 @@ calendar();filter(chosen);nav()
 if(navs.some(el=>el.hash===location.hash))requestAnimationFrame(()=>go(location.hash.slice(1)))
 
 // The text displayed in the preview is also the sole source for the clipboard.
-const recipe=$('#recipe-text'),preview=$('#show-recipe'),copy=$('#copy-recipe')
+const recipe=$('#recipe-text'),preview=$('#show-recipe')
 function showRecipe(open){
   recipe.hidden=!open
   preview.textContent=open?'收起全文':'查看全文'
   preview.setAttribute('aria-expanded',String(open))
 }
 preview.onclick=()=>showRecipe(recipe.hidden)
-let copiedTimer
-copy.onclick=async()=>{
+const copiedTimers=new WeakMap()
+async function copyPrompt(){
+  const copy=this
   const label=copy.querySelector('span')
-  clearTimeout(copiedTimer)
+  clearTimeout(copiedTimers.get(copy))
   label.textContent='复制提示词'
   try{
     await navigator.clipboard.writeText(recipe.value)
   }catch{
     const collapsed=recipe.hidden
     showRecipe(true)
-    recipe.focus()
+    recipe.focus({preventScroll:true})
     recipe.select()
     recipe.setSelectionRange(0,recipe.value.length)
     let done=false
     try{done=document.execCommand('copy')}catch{}
     if(!done){
+      recipe.scrollIntoView({block:'center'})
       message('已选中全文，请手动复制')
       return
     }
@@ -363,8 +365,10 @@ copy.onclick=async()=>{
   }
   label.textContent='已复制'
   message('已复制完整提示词')
-  copiedTimer=setTimeout(()=>{label.textContent='复制提示词'},2400)
+  copiedTimers.set(copy,setTimeout(()=>{label.textContent='复制提示词'},2400))
 }
+$('#copy-top').onclick=copyPrompt
+$('#copy-recipe').onclick=copyPrompt
 
 // Only request the provider's image on the public site. No external script executes here.
 const mapLink=$('#visit-map'),mapText=$('#map-text'),mapChoice=$('#map-choice')
