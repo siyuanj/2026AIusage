@@ -396,7 +396,7 @@ function displayMap(){
     if(image.isConnected)mapText.textContent='地图暂时无法显示，前往统计页面 ↗'
   }
   mapLink.append(image)
-  image.src='https://mapmyvisitors.com/map.png?d=qpClTtLOWFK2jfFjXwLPwXK_juIqUr0N1VWlGCULWoA&cl=ffffff'
+  image.src='https://mapmyvisitors.com/map.png?cl=389b90&w=600&t=tt&d=qpClTtLOWFK2jfFjXwLPwXK_juIqUr0N1VWlGCULWoA&co=fcfaf4&ct=183b4b'
 }
 mapChoice.onclick=()=>{
   mapEnabled=!mapEnabled

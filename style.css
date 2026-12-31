@@ -131,7 +131,7 @@ h2 span{color:var(--green);margin-right:15px;letter-spacing:-.04em;font-weight:6
 .visitors p{font-size:12px;line-height:1.75;color:var(--soft)}
 #map-choice{white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 #visit-map{display:flex;width:100%;justify-content:center;align-items:center;aspect-ratio:1.95;max-height:221px;margin:10px 0;overflow:hidden;border-radius:10px;color:var(--soft);font-size:13px}
-#visit-map img{display:block;max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+#visit-map img{display:block;width:100%;max-height:100%;object-fit:contain}
 body>main>footer{align-items:baseline;padding:27px 0 54px;gap:25px;font-size:14px;color:var(--soft)}
 footer>a{flex:none}
 details{max-width:820px}
